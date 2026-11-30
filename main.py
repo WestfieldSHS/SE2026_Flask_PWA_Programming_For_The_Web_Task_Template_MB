@@ -19,6 +19,7 @@ def catalogue():
     status = request.args.get('status')
     media_type = request.args.get('media_type')
     search_query = request.args.get("q", "").strip()
+    sort_by = request.args.get('sort_by')
 
     if status:
         data = dbHandler.listMediaByStatus(status)
@@ -26,6 +27,8 @@ def catalogue():
         data = dbHandler.listMediaByType(media_type)
     elif search_query:
         data = dbHandler.listMediabySearch(search_query)
+    elif sort_by == "Alphabetical":
+        data = dbHandler.sortMediabyAlphabet()
     else:
         data = dbHandler.listMedia()
     return render_template("/catalogue.html", content=data)

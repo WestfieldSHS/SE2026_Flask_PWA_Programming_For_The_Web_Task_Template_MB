@@ -28,6 +28,13 @@ def listMediabySearch(search_query):
         )
         return data.fetchall()
 
+def sortMediabyAlphabet(sort_by):
+    with sql.connect("database/data_source.db") as con:
+        cur = con.cursor()
+        data = cur.execute(
+            "SELECT * FROM media ORDER BY name ASC"
+        )
+
 def insertContact(email, name):
     """
     Insert a new contact into the contact_list table.

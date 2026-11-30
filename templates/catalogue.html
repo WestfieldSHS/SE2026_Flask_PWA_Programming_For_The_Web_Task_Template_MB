@@ -8,6 +8,8 @@
 <!-- row[7] = platform -->
 <!-- row[8] = status -->
 <!-- row[9] = image -->
+{% extends 'layout.html' %} {% block content %}
+
 <div class="sidebar">
     <ul>
         <li><h2>Filters</h2></li>
@@ -24,9 +26,13 @@
         <li><a href="/?media_type=tvshow" class="filter-btn {% if request.args.get('media_type') == 'tvshow' %}active{% endif %}">TV Show</a></li>
         <li><a href="/?media_type=movie" class="filter-btn {% if request.args.get('media_type') == 'movie' %}active{% endif %}">Movie</a></li>
     </ul>
+    <ul>
+        <li><h2>Sort By</h2></li>
+    </ul>
+    <ul>
+        <li><a href="/?sort_by=Alphabetical" class="filter-btn {% if request.args.get('sort_by') == 'Alphabetical' %}active{% endif %}"">Alphabetical</a></li>
+    </ul>
 </div>
-
-{% extends 'layout.html' %} {% block content %}
 
 <div class="search-container">
     <form action="/" method="GET" class="search-form">
