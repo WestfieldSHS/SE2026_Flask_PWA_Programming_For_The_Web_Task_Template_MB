@@ -8,13 +8,13 @@ import random
 app = Flask(__name__)
 
 @app.route('/index.html', methods=['GET'])
-@app.route('/', methods=['POST', 'GET'])       # Both GET and POST - can handle forms
+@app.route('/', methods=['POST', 'GET'])
 def index():
     data = dbHandler.listMedia()
     data = random.sample(data, k=10) # from the sample set "data", get 10.
     return render_template("/index.html", content=data)
 
-@app.route('/catalogue.html', methods=['GET'])     # Only GET - just viewing
+@app.route('/catalogue.html', methods=['GET'])     # Only GET - just viewing       # Both GET and POST - can handle forms
 def catalogue():
     status = request.args.get('status')
     media_type = request.args.get('media_type')
@@ -27,11 +27,13 @@ def catalogue():
         data = dbHandler.listMediaByType(media_type)
     elif search_query:
         data = dbHandler.listMediabySearch(search_query)
-    elif sort_by == "Alphabetical":
-        data = dbHandler.sortMediabyAlphabet()
+    elif sort_by == "AZ":
+        data = dbHandler.sortMediabyAlphabet("ASC")
+    elif sort_by == "ZA":
+        data = dbHandler.sortMediabyAlphabet("DSC")
     else:
         data = dbHandler.listMedia()
-    return render_template("/catalogue.html", content=data)
+    return render_template("catalogue.html", content=data, query=search_query)
 
 @app.route('/add-contact.html', methods=['POST', 'GET'])
 def add_contact():

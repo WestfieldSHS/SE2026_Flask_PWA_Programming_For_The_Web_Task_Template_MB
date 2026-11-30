@@ -26,14 +26,20 @@ def listMediabySearch(search_query):
             "SELECT * FROM media WHERE name LIKE ?",
             (f"%{search_query}%",)
         )
-        return data.fetchall()
+    return data.fetchall()
 
-def sortMediabyAlphabet(sort_by):
+def sortMediabyAlphabet(_):
     with sql.connect("database/data_source.db") as con:
         cur = con.cursor()
-        data = cur.execute(
-            "SELECT * FROM media ORDER BY name ASC"
-        )
+        if _ == "ASC":
+            data = cur.execute(
+                "SELECT * FROM media ORDER BY name ASC"
+            )
+        elif _ == "DSC":
+            data = cur.execute(
+                "SELECT * FROM media ORDER by name DSC"
+            )
+    return data.fetchall()
 
 def insertContact(email, name):
     """
