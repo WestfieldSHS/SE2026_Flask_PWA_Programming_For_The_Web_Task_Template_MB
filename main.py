@@ -8,13 +8,13 @@ import random
 app = Flask(__name__)
 
 @app.route('/index.html', methods=['GET'])
+@app.route('/', methods=['POST', 'GET'])       # Both GET and POST - can handle forms
 def index():
     data = dbHandler.listMedia()
-    data = random.sample(data, k=10)
+    data = random.sample(data, k=10) # from the sample set "data", get 10.
     return render_template("/index.html", content=data)
 
 @app.route('/catalogue.html', methods=['GET'])     # Only GET - just viewing
-@app.route('/', methods=['POST', 'GET'])       # Both GET and POST - can handle forms
 def catalogue():
     status = request.args.get('status')
     media_type = request.args.get('media_type')
