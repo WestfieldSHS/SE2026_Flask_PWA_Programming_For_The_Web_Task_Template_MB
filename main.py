@@ -27,10 +27,14 @@ def catalogue():
         data = dbHandler.listMediaByType(media_type)
     elif search_query:
         data = dbHandler.listMediabySearch(search_query)
-    elif sort_by == "AZ":
+    elif sort_by == "alphabetical_asc":
         data = dbHandler.sortMediabyAlphabet("ASC")
-    elif sort_by == "ZA":
-        data = dbHandler.sortMediabyAlphabet("DSC")
+    elif sort_by == "alphabetical_desc":
+        data = dbHandler.sortMediabyAlphabet("DESC")
+    elif sort_by == 'release_date_asc':
+        data = dbHandler.sortMediabyReleaseDate("ASC")
+    elif sort_by == 'release_date_desc':
+        data = dbHandler.sortMediabyReleaseDate("DESC")
     else:
         data = dbHandler.listMedia()
     return render_template("catalogue.html", content=data, query=search_query)

@@ -35,9 +35,22 @@ def sortMediabyAlphabet(_):
             data = cur.execute(
                 "SELECT * FROM media ORDER BY name ASC"
             )
-        elif _ == "DSC":
+        elif _ == "DESC":
             data = cur.execute(
                 "SELECT * FROM media ORDER by name DESC"
+            )
+    return data.fetchall()
+
+def sortMediabyReleaseDate(_):
+    with sql.connect("database/data_source.db") as con:
+        cur = con.cursor()
+        if _ == "ASC":
+            data = cur.execute(
+                "SELECT * FROM media ORDER BY release_year ASC"
+            )
+        elif _ == "DESC":
+            data = cur.execute(
+                "SELECT * FROM media ORDER by release_year DESC"
             )
     return data.fetchall()
 

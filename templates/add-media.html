@@ -18,8 +18,10 @@
     </ul>
     <ul>
         <li><h3>Sorting</h3></li>
-        <li><a href="{{url_for('catalogue', sort_by='AZ')}}" class="filter-btn {% if request.args.get('sort_by') == 'AZ' %}active{% endif %}">A-Z</a></li>
-        <li><a href="{{url_for('catalogue', sort_by='ZA')}}" class="filter-btn {% if request.args.get('sort_by') == 'ZA' %}active{% endif %}">Z-A</a></li>
+        <li><a href="{{url_for('catalogue', sort_by='alphabetical_asc')}}" class="filter-btn {% if request.args.get('sort_by') == 'alphabetical_asc' %}active{% endif %}">A-Z</a></li>
+        <li><a href="{{url_for('catalogue', sort_by='alphabetical_desc')}}" class="filter-btn {% if request.args.get('sort_by') == 'alphabetical_desc' %}active{% endif %}">Z-A</a></li>
+        <li><a href="{{url_for('catalogue', sort_by='release_date_asc')}}" class="filter-btn {% if request.args.get('sort_by') == '90' %}active{% endif %}">19XX-20XX</a></li>
+        <li><a href="{{url_for('catalogue', sort_by='release_date_desc')}}" class="filter-btn {% if request.args.get('sort_by') == '09' %}active{% endif %}">20XX-19XX</a></li>
     </ul>
 </div>
 
