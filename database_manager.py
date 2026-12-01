@@ -37,7 +37,7 @@ def sortMediabyAlphabet(_):
             )
         elif _ == "DSC":
             data = cur.execute(
-                "SELECT * FROM media ORDER by name DSC"
+                "SELECT * FROM media ORDER by name DESC"
             )
     return data.fetchall()
 
