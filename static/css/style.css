@@ -541,8 +541,7 @@ body.active .search-container {
 }
 
 body.active .form-container {
-  width: calc(100% - 230px);
-  margin-left: 230px;
+  transform: translateX(115px);
 }
 
 body.active nav {

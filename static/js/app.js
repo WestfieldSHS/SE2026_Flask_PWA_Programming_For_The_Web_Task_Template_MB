@@ -1,3 +1,5 @@
+// ensures that when the window (app) loads the serviceworker.js is called to memory
+
 // Register service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {

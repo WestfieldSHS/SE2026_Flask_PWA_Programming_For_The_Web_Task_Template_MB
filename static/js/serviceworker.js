@@ -1,3 +1,5 @@
+// oes all the work in a PWA, including caching and API integration for the WEB API
+
 const assets = [
   "/",
   "static/css/style.css",
@@ -8,10 +10,11 @@ const assets = [
   "static/icons/icon-192x192.png",
   "static/icons/icon-384x384.png",
   "static/icons/icon-512x512.png",
-  "static/icons/manifest-image.png",
+  "static/icons/manifest-image-1.png",
+  "static/icons/manifest-image-2.png",
+  "static/icons/manifest-image-3.png",
+  "static/icons/manifest-image-4.png",
 ];
-
-  // "static/icons/mobile_screenshot.png",
 
 const CATALOGUE_ASSETS = "catalogue-assets";
 
@@ -57,3 +60,6 @@ self.addEventListener("fetch", function (evt) {
     })
   );
 });
+
+
+// manifest: The manifest.json sets the configuration for the installation and caching of the PWA. //
