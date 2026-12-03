@@ -19,6 +19,7 @@ def catalogue():
     status = request.args.get('status')
     media_type = request.args.get('media_type')
     search_query = request.args.get("q", "").strip()
+    rel_year = request.args.get("release_year")
     sort_by = request.args.get('sort_by')
 
     if status:
@@ -35,6 +36,8 @@ def catalogue():
         data = dbHandler.sortMediabyReleaseDate("ASC")
     elif sort_by == 'release_date_desc':
         data = dbHandler.sortMediabyReleaseDate("DESC")
+    elif rel_year:
+        data = dbHandler.listMediaByYear(rel_year)
     else:
         data = dbHandler.listMedia()
     return render_template("catalogue.html", content=data, query=search_query)

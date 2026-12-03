@@ -19,6 +19,12 @@ def listMediaByType(media_type):
         data = cur.execute("SELECT * FROM media WHERE media_type = ?", (media_type,)).fetchall()
     return data
 
+def listMediaByYear(release_year):
+    with sql.connect("database/data_source.db") as con:
+        cur = con.cursor()
+        data = cur.execute("SELECT * FROM media WHERE release_year = ?", (release_year,)).fetchall()
+    return data
+
 def listMediabySearch(search_query):
     with sql.connect("database/data_source.db") as con:
         cur = con.cursor()
