@@ -1,4 +1,4 @@
-// oes all the work in a PWA, including caching and API integration for the WEB API
+// this file does all the work in a PWA, including caching and API integration for the WEB API
 
 const assets = [
   "/",
