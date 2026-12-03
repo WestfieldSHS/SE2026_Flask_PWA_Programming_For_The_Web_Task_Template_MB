@@ -2,18 +2,26 @@
 
 const assets = [
   "/",
-  "static/css/style.css",
-  "static/js/app.js",
-  "static/images/logo.png",
-  "static/images/favicon.png",
-  "static/icons/icon-128x128.png",
-  "static/icons/icon-192x192.png",
-  "static/icons/icon-384x384.png",
-  "static/icons/icon-512x512.png",
-  "static/icons/manifest-image-1.png",
-  "static/icons/manifest-image-2.png",
-  "static/icons/manifest-image-3.png",
-  "static/icons/manifest-image-4.png",
+  "/index.html",
+  "/add-media.html",
+  "/about.html",
+  "/add-contact.html",
+
+  "/static/css/style.css",
+  "/static/js/app.js",
+
+  "/static/images/logo.png",
+  "/static/images/favicon.png",
+
+  "/static/icons/icon-128x128.png",
+  "/static/icons/icon-192x192.png",
+  "/static/icons/icon-384x384.png",
+  "/static/icons/icon-512x512.png",
+
+  "/static/icons/manifest-image-1.png",
+  "/static/icons/manifest-image-2.png",
+  "/static/icons/manifest-image-3.png",
+  "/static/icons/manifest-image-4.png",
 ];
 
 const CATALOGUE_ASSETS = "catalogue-assets";
@@ -23,10 +31,10 @@ self.addEventListener("install", (installEvt) => {
     caches
       .open(CATALOGUE_ASSETS)
       .then((cache) => {
-        console.log(cache);
-        cache.addAll(assets);
+          console.log(cache);
+          return cache.addAll(assets);
       })
-      .then(self.skipWaiting())
+      .then(() => self.skipWaiting())
       .catch((e) => {
         console.log(e);
       })
@@ -40,7 +48,7 @@ self.addEventListener("activate", function (evt) {
       .then((keyList) => {
         return Promise.all(
           keyList.map((key) => {
-            if (key === CATALOGUE_ASSETS) {
+            if (key !== CATALOGUE_ASSETS) {
               console.log("Removed old cache from", key);
               return caches.delete(key);
             }
@@ -51,15 +59,16 @@ self.addEventListener("activate", function (evt) {
   );
 });
 
-self.addEventListener("fetch", function (evt) {
-  evt.respondWith(
-    fetch(evt.request).catch(() => {
-      return caches.open(CATALOGUE_ASSETS).then((cache) => {
-        return cache.match(evt.request);
-      });
-    })
-  );
-});
+self.addEventListener("fetch", (evt) => {
+    evt.respondWith(
+      caches.match(evt.request).then((cachedResponse) => {
+        return cachedResponse || fetch(evt.request);
+      })
+    );
+  });
 
+self.addEventListener("install", (event) => {
+  console.log("INSTALLING");
+});
 
 // manifest: The manifest.json sets the configuration for the installation and caching of the PWA. //
