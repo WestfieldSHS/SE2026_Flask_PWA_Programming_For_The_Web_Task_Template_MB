@@ -1,11 +1,12 @@
 // this file does all the work in a PWA, including caching and API integration for the WEB API
+// the manifest loads necessary assets such as icons and screenshots to be accessed by outside platforms and functions such as desk top, desk trap, app stores, etc.
 
 const assets = [
   "/",
   "/index.html",
   "/add-media.html",
-  "/about.html",
   "/add-contact.html",
+  "/catalogue.html",
 
   "/static/css/style.css",
   "/static/js/app.js",
@@ -70,5 +71,3 @@ self.addEventListener("fetch", (evt) => {
 self.addEventListener("install", (event) => {
   console.log("INSTALLING");
 });
-
-// manifest: The manifest.json sets the configuration for the installation and caching of the PWA. //
