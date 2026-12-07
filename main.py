@@ -8,7 +8,7 @@ import random
 app = Flask(__name__)
 
 @app.route('/index.html', methods=['GET'])
-@app.route('/', methods=['POST', 'GET'])
+@app.route('/', methods=['POST', 'GET']) # routes any requests that are js the / to the index
 def index():
     data = dbHandler.listMedia()
     data = random.sample(data, k=10) # from the sample set "data", get 10.
@@ -99,7 +99,13 @@ def add_media():
         # GET request - display empty form
         return render_template('/add-media.html')
 
-# should always be at the bottom
+
+# allows for site-wide scope of serviceworker.js
+@app.get("/serviceworker.js") 
+def service_worker(): 
+    return app.send_static_file("js/serviceworker.js") 
+
+# should always be at the bottom as it runs the entire thing
 
 if __name__ == '__main__':
   app.run(debug=True, host='0.0.0.0', port=5000)

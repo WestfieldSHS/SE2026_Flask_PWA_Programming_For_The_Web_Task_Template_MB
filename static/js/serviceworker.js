@@ -1,72 +1,41 @@
 // this file does all the work in a PWA, including caching and API integration for the WEB API
 // the manifest loads necessary assets such as icons and screenshots to be accessed by outside platforms and functions such as desk top, desk trap, app stores, etc.
-
-const assets = [
-  "/",
-  "/index.html",
-  "/add-media.html",
-  "/add-contact.html",
-  "/catalogue.html",
-
-  "/static/css/style.css",
-  "/static/js/app.js",
-
-  "/static/images/logo.png",
-  "/static/images/favicon.png",
-
-  "/static/icons/icon-128x128.png",
-  "/static/icons/icon-192x192.png",
-  "/static/icons/icon-384x384.png",
-  "/static/icons/icon-512x512.png",
-
-  "/static/icons/manifest-image-1.png",
-  "/static/icons/manifest-image-2.png",
-  "/static/icons/manifest-image-3.png",
-  "/static/icons/manifest-image-4.png",
-];
-
-const CATALOGUE_ASSETS = "catalogue-assets";
-
-self.addEventListener("install", (installEvt) => {
-  installEvt.waitUntil(
-    caches
-      .open(CATALOGUE_ASSETS)
-      .then((cache) => {
-          console.log(cache);
-          return cache.addAll(assets);
-      })
-      .then(() => self.skipWaiting())
-      .catch((e) => {
-        console.log(e);
-      })
-  );
-});
-
-self.addEventListener("activate", function (evt) {
-  evt.waitUntil(
-    caches
-      .keys()
-      .then((keyList) => {
-        return Promise.all(
-          keyList.map((key) => {
-            if (key !== CATALOGUE_ASSETS) {
-              console.log("Removed old cache from", key);
-              return caches.delete(key);
-            }
-          })
-        );
-      })
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (evt) => {
-    evt.respondWith(
-      caches.match(evt.request).then((cachedResponse) => {
-        return cachedResponse || fetch(evt.request);
-      })
-    );
-  });
+const CACHE_NAME = "catalogue-assets-v1"; 
+const ASSETS = [ 
+  "/", "/index.html", "/catalogue.html", "/add-contact.html", "/add-media.html",
+  "/static/css/style.css", "/static/js/app.js", 
+  "/static/manifest.json", 
+  "/static/images/logo.png", "/static/images/favicon.png", 
+]; 
+ 
+self.addEventListener("install", (event) => { 
+  event.waitUntil((async () => { 
+    const cache = await caches.open(CACHE_NAME); 
+    await cache.addAll(ASSETS); 
+    await self.skipWaiting(); 
+  })()); 
+}); 
+ 
+self.addEventListener("activate", (event) => { 
+  event.waitUntil((async () => { 
+    const keys = await caches.keys(); 
+    const oldKeys = keys.filter((key) => 
+      key.startsWith("catalogue-assets-v") && key !== CACHE_NAME 
+    ); 
+    await Promise.all(oldKeys.map((key) => caches.delete(key))); 
+    await self.clients.claim(); 
+  })()); 
+}); 
+ 
+self.addEventListener("fetch", (event) => { 
+  const { request } = event; 
+  const sameOrigin = new URL(request.url).origin === self.location.origin; 
+  if (request.method !== "GET" || !sameOrigin) return; 
+  event.respondWith(fetch(request).catch(async () => { 
+    const cache = await caches.open(CACHE_NAME); 
+    return (await cache.match(request)) ?? Response.error(); 
+  })); 
+}); 
 
 self.addEventListener("install", (event) => {
   console.log("INSTALLING");

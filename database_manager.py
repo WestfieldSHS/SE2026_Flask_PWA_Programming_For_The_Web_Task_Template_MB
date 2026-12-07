@@ -8,7 +8,7 @@ def listMedia():
   return data # sends data to the place that called it
 
 def listMediaByStatus(status):
-    with sql.connect("database/data_source.db") as con:
+    with sql.connect("database/data_source.db") as con: # connects to database but closes it if an error occurs
         cur = con.cursor()
         data = cur.execute("SELECT * FROM media WHERE status = ?", (status,)).fetchall()
     return data

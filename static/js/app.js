@@ -1,15 +1,13 @@
 // ensures that when the window (app) loads the serviceworker.js is called to memory
 
 // Register service worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker
-      .register("static/js/serviceworker.js")
-      .then((res) => console.log("service worker registered"))
-      .catch((err) => console.log("service worker not registered", err));
-  });
-}
-
+if ("serviceWorker" in navigator) { 
+  window.addEventListener("load", () => { 
+    navigator.serviceWorker.register("/serviceworker.js").catch((error) => { 
+      console.error("Service worker registration failed", error); 
+    }); 
+  }); 
+} 
 // Online/Offline detection
 const offlineBanner = document.getElementById("offline-banner");
 
