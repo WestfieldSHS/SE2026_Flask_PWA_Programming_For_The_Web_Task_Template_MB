@@ -12,7 +12,7 @@ app = Flask(__name__)
 def index():
     data = dbHandler.listMedia()
     data = random.sample(data, k=10) # from the sample set "data", get 10.
-    return render_template("/index.html", content=data)
+    return render_template("/index.html", content=data) # enables the data to be passed thru the jinja template
 
 @app.route('/catalogue.html', methods=['GET'])     # Only GET - just viewing       # Both GET and POST - can handle forms
 def catalogue():
