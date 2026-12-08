@@ -197,6 +197,19 @@
       />
     </div>
 
+    <div class="form-group">
+      <label for="release_year">Release Year</label>
+      <input
+        type="text"
+        id="release_year"
+        name="release_year"
+        required
+        value="{{ release_year or '' }}"
+        placeholder="Year of Release"
+        autocomplete="release_year"
+      />
+    </div>
+
     <button type="submit" class="btn-submit">Add</button>
   </form>
   {% endif %}
